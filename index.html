@@ -27,8 +27,19 @@
         </div>
 
         <div class="game-over" id="gameOver">
-            <h2 id="winnerText"></h2>
-            <button id="playAgainBtn">再玩一次</button>
+            <div class="game-over-modal">
+                <div class="modal-header">
+                    <div class="winner-icon" id="winnerIcon">⚫</div>
+                </div>
+                <div class="modal-content">
+                    <h2 id="winnerText">恭喜获胜！</h2>
+                    <p id="winnerDescription">黑棋获得了胜利</p>
+                </div>
+                <div class="modal-footer">
+                    <button id="playAgainBtn" class="btn-primary">再来一局</button>
+                    <button id="backToStartBtn" class="btn-secondary">返回主页</button>
+                </div>
+            </div>
         </div>
     </div>
 

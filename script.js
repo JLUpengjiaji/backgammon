@@ -17,6 +17,8 @@ document.addEventListener('DOMContentLoaded', function() {
     const currentPlayerElement = document.getElementById('currentPlayer');
     const gameOverElement = document.getElementById('gameOver');
     const winnerTextElement = document.getElementById('winnerText');
+    const winnerIconElement = document.getElementById('winnerIcon');
+    const winnerDescriptionElement = document.getElementById('winnerDescription');
 
     // 按钮元素
     const startBtn = document.getElementById('startBtn');
@@ -24,6 +26,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const undoBtn = document.getElementById('undoBtn');
     const clearBtn = document.getElementById('clearBtn');
     const playAgainBtn = document.getElementById('playAgainBtn');
+    const backToStartBtn = document.getElementById('backToStartBtn');
 
     // 初始化游戏
     function initGame() {
@@ -50,6 +53,25 @@ document.addEventListener('DOMContentLoaded', function() {
             verticalLine.className = 'grid-line vertical';
             verticalLine.style.left = `${i * CELL_SIZE + HALF_CELL}px`;
             boardElement.appendChild(verticalLine);
+        }
+        
+        drawStarPoints();
+    }
+    
+    // 绘制星位
+    function drawStarPoints() {
+        const starPositions = [
+            [3, 3], [3, 7], [3, 11],
+            [7, 3], [7, 7], [7, 11],
+            [11, 3], [11, 7], [11, 11]
+        ];
+        
+        for (const [row, col] of starPositions) {
+            const starPoint = document.createElement('div');
+            starPoint.className = 'star-point';
+            starPoint.style.left = `${col * CELL_SIZE + HALF_CELL}px`;
+            starPoint.style.top = `${row * CELL_SIZE + HALF_CELL}px`;
+            boardElement.appendChild(starPoint);
         }
     }
 
@@ -146,8 +168,18 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // 显示游戏结束
     function showGameOver() {
-        winnerTextElement.textContent = `恭喜！${currentPlayer === 'black' ? '黑棋' : '白棋'}获胜！`;
+        const isBlackWin = currentPlayer === 'black';
+        winnerIconElement.textContent = isBlackWin ? '⚫' : '⚪';
+        winnerTextElement.textContent = '恭喜获胜！';
+        winnerDescriptionElement.textContent = `${isBlackWin ? '黑棋' : '白棋'}获得了胜利`;
         gameOverElement.style.display = 'flex';
+    }
+    
+    // 返回开始界面
+    function backToStart() {
+        gameOverElement.style.display = 'none';
+        gameContainer.style.display = 'none';
+        startScreen.style.display = 'flex';
     }
 
     // 悔棋
@@ -201,6 +233,10 @@ document.addEventListener('DOMContentLoaded', function() {
     restartBtn.addEventListener('click', initGame);
     undoBtn.addEventListener('click', undoMove);
     clearBtn.addEventListener('click', clearBoard);
-    playAgainBtn.addEventListener('click', initGame);
+    playAgainBtn.addEventListener('click', function() {
+        gameOverElement.style.display = 'none';
+        initGame();
+    });
+    backToStartBtn.addEventListener('click', backToStart);
     boardElement.addEventListener('click', handleBoardClick);
 });
